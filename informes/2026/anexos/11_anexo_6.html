@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #1a202c; margin: 0; padding: 0; }
+  .header-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; border-bottom: 2px solid #0f2b48; padding-bottom: 4px; }
+  .header-table td { vertical-align: middle; padding: 2px 4px; }
+  .inst-title { font-size: 9.5pt; font-weight: 700; color: #0f2b48; text-transform: uppercase; letter-spacing: 0.3px; }
+  .inst-sub { font-size: 8pt; font-weight: 600; color: #2b6cb0; }
+  .badge-anexo { background: #0f2b48; color: #ffffff; font-size: 8.5pt; font-weight: 700; padding: 4px 8px; border-radius: 3px; text-align: center; display: inline-block; }
+  .meta-box { width: 100%; border: 1px solid #cbd5e0; background: #f7fafc; border-radius: 4px; padding: 4px 8px; margin-bottom: 8px; font-size: 7.8pt; }
+  .meta-grid { display: table; width: 100%; }
+  .meta-row { display: table-row; }
+  .meta-cell { display: table-cell; padding: 1.5px 6px; }
+  .meta-label { font-weight: 700; color: #2d3748; }
+  h2.sec-title { background: #0f2b48; color: #ffffff; font-size: 8.6pt; font-weight: 700; text-transform: uppercase; padding: 3px 6px; margin: 6px 0 4px 0; border-radius: 2px; letter-spacing: 0.2px; }
+  p { margin: 0 0 4px 0; text-align: justify; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin: 4px 0 6px 0; }
+  table.data-table th { background: #1a365d; color: #ffffff; padding: 3px 5px; font-weight: 600; border: 1px solid #2a4365; text-align: left; }
+  table.data-table td { border: 1px solid #cbd5e0; padding: 2.5px 5px; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .callout { background: #ebf8ff; border-left: 3px solid #3182ce; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .code-block { background: #2d3748; color: #edf2f7; font-family: "Consolas", "Courier New", monospace; font-size: 7.2pt; padding: 4px 6px; border-radius: 3px; margin: 3px 0; line-height: 1.25; }
+  .page-break { page-break-before: always; }
+  .footer-sign { margin-top: 10px; border-top: 1px solid #a0aec0; padding-top: 6px; }
+  .sign-box { width: 250px; text-align: center; border-top: 1px solid #2d3748; margin: 55px auto 4px auto; padding-top: 4px; font-size: 7.8pt; }
+  ul { margin: 2px 0 4px 14px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .page-num { text-align: right; font-size: 7.2pt; color: #718096; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 6</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<div class="meta-box">
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Profesional:</span> Ing. Milton Rodrigo Muñoz Calle</div>
+      <div class="meta-cell"><span class="meta-label">Contrato:</span> CO-01056-2026</div>
+      <div class="meta-cell"><span class="meta-label">Periodo:</span> 01/11/2026 – 30/11/2026</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Objeto Contractual:</span> Objeto 7 (Visualización y telemetría)</div>
+      <div class="meta-cell"><span class="meta-label">Entregable:</span> RSA-Monitor-Sismico v1.1.0</div>
+      <div class="meta-cell"><span class="meta-label">Código:</span> RSA-EVI-2026-11-ANX06</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-title">1. Objeto Contractual y Alcance Técnico Pericial</h2>
+<p>
+En cumplimiento del Objeto Contractual N.º 7 (<em>"Implementación de un sistema de visualización y monitoreo de métricas operativas basado en protocolos de telemetría ligera"</em>), el presente anexo documenta la migración integral en producción del stack central TIG/MQTT desde el repositorio histórico <code>RSA-Intern-TIG-MQTT</code> hacia el repositorio institucional unificado <code>RSA-Monitor-Sismico</code>, la refactorización de orquestación Docker Compose (<strong>ADR-028</strong>), la publicación del release oficial <code>v1.1.0</code> y el despliegue multi-servidor en <code>server-ubuntu</code> (primario) y <code>parmontserver</code> (espejo remoto vía Tailscale).
+</p>
+
+<h2 class="sec-title">2. Diagnóstico Técnico y Unificación de Orquestación (ADR-028)</h2>
+<p>
+La operación previa mantenía archivos <code>docker-compose.yml</code> dispersos (con Node-RED aislado en un compose independiente) e identificadores de cliente MQTT estáticos que podían provocar colisiones de sesión (<em>Client Stealing</em>) entre entornos. Para resolverlo, se consolidaron todos los microservicios bajo <code>services/docker-unified/docker-compose.yml</code> dentro de una única red Docker (<code>rsa_network</code>) y se modularizaron los servicios en carpetas dedicadas (<code>services/telegraf/</code>, <code>services/influxdb/</code> y <code>services/node-red/</code>).
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Microservicio</th><th>Puerto</th><th>Rol en Stack Unificado</th><th>Estado Verificado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>rsa-influxdb</code></td><td><code>:8086</code></td><td>Almacenamiento de series temporales (<code>telemetry</code> y <code>rsa_events</code>)</td><td>Healthy (primario y espejo)</td></tr>
+    <tr><td><code>rsa-telegraf</code></td><td>—</td><td>5 consumidores MQTT hacia broker <code>174.138.41.251:1883</code> con salidas duales</td><td>Conectado (<code>events-home</code> en mirror)</td></tr>
+    <tr><td><code>rsa-grafana</code></td><td><code>:3000</code></td><td>Tableros analíticos SeismicMonitor y Health Dashboard</td><td>Healthy (primario y espejo)</td></tr>
+    <tr><td><code>rsa-event-analyzer</code></td><td><code>:8501</code></td><td>Interfaz web de análisis sísmico en Streamlit</td><td>Activo (primario y espejo)</td></tr>
+    <tr><td><code>rsa-nodered</code></td><td><code>:1880</code></td><td>Panel de control MQTT parametrizado (<code>NODE_RED_CLIENT_ID</code>)</td><td>Activo (primario y espejo)</td></tr>
+    <tr><td><code>rsa-correlator</code></td><td>—</td><td>Correlador regional en tiempo real (perfil <code>primary</code>)</td><td>Activo en <code>server-ubuntu</code> (prob=0,9923 en <code>DEV0</code>)</td></tr>
+  </tbody>
+</table>
+
+<div class="page-num">Página 1 de 2 — Anexo 6 | CO-01056-2026</div>
+
+<!-- PÁGINA 2 -->
+<div class="page-break"></div>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 6</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">3. Desarrollo Técnico, Release v1.1.0 y Despliegue Multi-Servidor</h2>
+<p>
+Tras validar el stack completo en entorno local WSL 2 con respuestas nominales en los puertos <code>:8086</code>, <code>:3000</code>, <code>:8501</code> y <code>:1880</code>, se documentó el historial bajo SemVer 2.0.0 en <code>CHANGELOG.md</code>, se sincronizó selectivamente hacia <code>main</code> (aislando <code>docs/</code>) y se publicó el tag anotado <strong><code>v1.1.0</code></strong>. En el despliegue en <code>server-ubuntu</code> se saneó una colisión por el contenedor huérfano previo de Node-RED, levantando los 6 microservicios bajo perfil <code>primary</code> y comprobando en vivo la recepción de alertas sísmicas reales (<code>DEV0_20261106_163847.mseed</code>).
+</p>
+<p>
+Posteriormente, se migró el servidor espejo remoto <code>parmontserver</code> conectado vía <strong>Tailscale</strong> desde la etiqueta <code>v1.1.0</code> con <code>RSA_SERVER_ROLE=mirror</code>, <code>DATA_DIR=/home/parmont/data</code>, <code>TELEGRAF_CLIENT_ID=events-home</code> y <code>NODE_RED_CLIENT_ID=nodered-rsa-control-home</code>, levantando los 5 contenedores de ingesta y visualización sin correlador activo y certificando la coexistencia multi-servidor sin colisiones MQTT.
+</p>
+
+<div class="code-block">
+# Despliegue unificado en servidor primario (6 servicios) y servidor espejo vía Tailscale (5 servicios)<br>
+cd ~/git/RSA-Monitor-Sismico/services/docker-unified &amp;&amp; docker compose --profile primary up -d --build<br>
+cd ~/git/rsa/RSA-Monitor-Sismico/services/docker-unified &amp;&amp; docker compose up -d --build  # rol mirror en parmontserver
+</div>
+
+<h2 class="sec-title">4. Especificaciones Técnicas y Criterios de Conformidad</h2>
+<ul>
+  <li><strong>Orquestación Unificada (ADR-028):</strong> Red única <code>rsa_network</code> con puertos y <code>client_id</code> MQTT parametrizados en <code>.env</code>, erradicando desconexiones por <em>Client Stealing</em>.</li>
+  <li><strong>Coexistencia Multi-Servidor:</strong> Operación simultánea verificada entre <code>server-ubuntu</code> (6 contenedores, perfil <code>primary</code>) y <code>parmontserver</code> (5 contenedores, rol <code>mirror</code>) vía Tailscale.</li>
+</ul>
+
+<h2 class="sec-title">5. Certificación Pericial de Responsabilidad Técnica</h2>
+<p>
+Se certifica la veracidad y rigor técnico de los despliegues Docker, configuraciones MQTT/InfluxDB/Grafana y pruebas de coexistencia multi-servidor documentados en este anexo en el marco del cumplimiento del Objeto 7 del contrato CO-01056-2026.
+</p>
+
+<div class="footer-sign">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="width: 65%; font-size: 7.5pt; vertical-align: bottom;">
+        <strong>Certificación Técnica:</strong> Documento probatorio emitido bajo la normativa institucional de la Universidad de Cuenca para auditoría de Control Interno y descargo financiero de actividades.
+      </td>
+      <td style="width: 35%; text-align: center;">
+        <div class="sign-box">
+          <strong>Ing. Milton Rodrigo Muñoz Calle</strong><br>
+          Especialista Técnico RSA — Contrato CO-01056-2026<br>
+          Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA) | Universidad de Cuenca
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="page-num">Página 2 de 2 — Anexo 6 | CO-01056-2026</div>
+</div>
+
+</body>
+</html>

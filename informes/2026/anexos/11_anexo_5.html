@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #1a202c; margin: 0; padding: 0; }
+  .header-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; border-bottom: 2px solid #0f2b48; padding-bottom: 4px; }
+  .header-table td { vertical-align: middle; padding: 2px 4px; }
+  .inst-title { font-size: 9.5pt; font-weight: 700; color: #0f2b48; text-transform: uppercase; letter-spacing: 0.3px; }
+  .inst-sub { font-size: 8pt; font-weight: 600; color: #2b6cb0; }
+  .badge-anexo { background: #0f2b48; color: #ffffff; font-size: 8.5pt; font-weight: 700; padding: 4px 8px; border-radius: 3px; text-align: center; display: inline-block; }
+  .meta-box { width: 100%; border: 1px solid #cbd5e0; background: #f7fafc; border-radius: 4px; padding: 4px 8px; margin-bottom: 8px; font-size: 7.8pt; }
+  .meta-grid { display: table; width: 100%; }
+  .meta-row { display: table-row; }
+  .meta-cell { display: table-cell; padding: 1.5px 6px; }
+  .meta-label { font-weight: 700; color: #2d3748; }
+  h2.sec-title { background: #0f2b48; color: #ffffff; font-size: 8.6pt; font-weight: 700; text-transform: uppercase; padding: 3px 6px; margin: 6px 0 4px 0; border-radius: 2px; letter-spacing: 0.2px; }
+  p { margin: 0 0 4px 0; text-align: justify; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin: 4px 0 6px 0; }
+  table.data-table th { background: #1a365d; color: #ffffff; padding: 3px 5px; font-weight: 600; border: 1px solid #2a4365; text-align: left; }
+  table.data-table td { border: 1px solid #cbd5e0; padding: 2.5px 5px; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .callout { background: #ebf8ff; border-left: 3px solid #3182ce; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .code-block { background: #2d3748; color: #edf2f7; font-family: "Consolas", "Courier New", monospace; font-size: 7.2pt; padding: 4px 6px; border-radius: 3px; margin: 3px 0; line-height: 1.25; }
+  .page-break { page-break-before: always; }
+  .footer-sign { margin-top: 10px; border-top: 1px solid #a0aec0; padding-top: 6px; }
+  .sign-box { width: 250px; text-align: center; border-top: 1px solid #2d3748; margin: 55px auto 4px auto; padding-top: 4px; font-size: 7.8pt; }
+  ul { margin: 2px 0 4px 14px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .page-num { text-align: right; font-size: 7.2pt; color: #718096; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 5</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<div class="meta-box">
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Profesional:</span> Ing. Milton Rodrigo Muñoz Calle</div>
+      <div class="meta-cell"><span class="meta-label">Contrato:</span> CO-01056-2026</div>
+      <div class="meta-cell"><span class="meta-label">Periodo:</span> 01/11/2026 – 30/11/2026</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Objeto Contractual:</span> Objeto 6 (Gestión y preservación de datos)</div>
+      <div class="meta-cell"><span class="meta-label">Entregable:</span> Empaquetado ZIP CRC-32 y Respaldos</div>
+      <div class="meta-cell"><span class="meta-label">Código:</span> RSA-EVI-2026-11-ANX05</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-title">1. Objeto Contractual y Alcance Técnico Pericial</h2>
+<p>
+En cumplimiento del Objeto Contractual N.º 6 (<em>"Implementación de una solución de gestión y preservación de datos para el manejo del almacenamiento en las estaciones de monitoreo"</em>), el presente anexo documenta las soluciones implementadas en noviembre de 2026 para la preservación de datos tanto en nodos de campo con almacenamiento restringido como en el servidor central de monitoreo: (1) el empaquetado mensual ZIP con verificación de integridad CRC-32 (<strong>ADR-029 / ADR-003</strong>) y renombrado atómico en ext4; y (2) la automatización de respaldos diarios del catálogo de eventos y persistencia de históricos en <code>server-ubuntu</code>.
+</p>
+
+<h2 class="sec-title">2. Diagnóstico Técnico y Preservación en Estaciones de Campo</h2>
+<p>
+Las tarjetas MicroSD de los coordinómetros en campo operan con capacidad limitada y alto volumen histórico de fotografías de auscultación. Para evitar la saturación del disco durante la normalización de nombres y garantizar un archivo histórico compacto sin pérdidas hacia la nube, se diseñó un flujo atómico en dos capas:
+</p>
+<ul>
+  <li><strong>Renombrado atómico in-place:</strong> <code>migrar_nombres_fotos.py</code> utilizó <code>os.rename()</code> directamente sobre los inodos del sistema de archivos <code>ext4</code> en <code>DER-N3-X</code>, normalizando 5.805 fotografías con <strong>cero consumo adicional</strong> de almacenamiento en MicroSD.</li>
+  <li><strong>Empaquetado mensual ZIP con modo append y CRC-32:</strong> <code>empaquetador_fotos.py</code> consolida las fotografías descargadas en el buffer <code>inbox/</code> dentro de archivos mensuales <code>YYYY-MM.zip</code> (con soporte de adición incremental <code>'a'</code>) y ejecuta obligatoriamente <code>zf.testzip()</code> antes de depurar el directorio temporal.</li>
+</ul>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Componente / Proceso</th><th>Métrica Verificada</th><th>Mecanismo de Protección de Datos</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>migrar_nombres_fotos.py</code></td><td>5.805 fotos migradas</td><td>Renombrado atómico <code>os.rename()</code> en inodos <code>ext4</code> (0 bytes extra)</td></tr>
+    <tr><td><code>sincronizar_fotos_coordinometros.py</code></td><td>Transferencia vía <code>rsync</code></td><td>Purga remota condicionada estrictamente a código de retorno 0</td></tr>
+    <tr><td><code>empaquetador_fotos.py</code></td><td>17 archivos <code>.zip</code> (~520 MB)</td><td>Rango <code>2022-01.zip</code> a <code>2023-05.zip</code> verificados al 100 % con CRC-32 (<code>testzip()</code>)</td></tr>
+  </tbody>
+</table>
+
+<div class="page-num">Página 1 de 2 — Anexo 5 | CO-01056-2026</div>
+
+<!-- PÁGINA 2 -->
+<div class="page-break"></div>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 5</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">3. Desarrollo Técnico: Respaldos Automatizados y Persistencia Central</h2>
+<p>
+Tras la migración del stack central hacia <code>RSA-Monitor-Sismico</code> en <code>server-ubuntu</code>, se reconfiguró la preservación de datos históricos y respaldos automáticos a nivel de sistema operativo y contenedores:
+</p>
+<ul>
+  <li><strong>Respaldo diario en Systemd:</strong> Mediante <code>manage_backup_timer.sh --install</code> se regeneraron y recargaron las unidades <code>/etc/systemd/system/rsa-backup-events.service</code> y <code>rsa-backup-events.timer</code>, actualizando <code>WorkingDirectory</code>, <code>ExecStart</code> y <code>Environment</code> hacia el nuevo repositorio para garantizar el respaldo diario del catálogo de eventos.</li>
+  <li><strong>Inicialización idempotente de InfluxDB:</strong> Se implementó <code>services/influxdb/init/01-init-buckets.sh</code> montado en <code>/docker-entrypoint-initdb.d/</code> para asegurar la creación automática del bucket permanente <code>rsa_events</code> y preservar los datos históricos en <code>/home/rsa/data</code> y trazas MiniSEED en <code>/home/rsa/datos_estaciones_drive</code>.</li>
+  <li><strong>Saneamiento de persistencia en Node-RED:</strong> Se corrigió la omisión de <code>DATA_DIR=/home/rsa/data</code> en <code>.env</code>, restableciendo el montaje persistente <code>/home/rsa/data/nodered → /data</code>.</li>
+</ul>
+
+<div class="code-block">
+# Verificación de integridad CRC-32 de los 17 archivos ZIP y unidades systemd de respaldo<br>
+for f in /home/rsa/data/concentrador/fotos/DER-N3-X/*/*.zip; do python3 -m zipfile -t "$f"; done<br>
+sudo ./manage_backup_timer.sh --install &amp;&amp; ./manage_backup_timer.sh --status
+</div>
+
+<h2 class="sec-title">4. Especificaciones Técnicas y Criterios de Conformidad</h2>
+<ul>
+  <li><strong>Integridad sin Pérdidas (Cero Corrupción):</strong> Verificación CRC-32 exitosa (<code>zipfile -t</code>) en los 17 archivos mensuales (~520 MB) antes de ejecutar limpieza de <code>inbox/</code>.</li>
+  <li><strong>Persistencia en Migración:</strong> Preservación del 100 % de series históricas en <code>/home/rsa/data</code>, trazas MiniSEED en <code>/home/rsa/datos_estaciones_drive</code> y ejecución activa del temporizador <code>rsa-backup-events.timer</code>.</li>
+</ul>
+
+<h2 class="sec-title">5. Certificación Pericial de Responsabilidad Técnica</h2>
+<p>
+Se certifica la veracidad y rigor técnico de los mecanismos de preservación de datos, pruebas de integridad CRC-32 y configuraciones de respaldo automatizado documentados en este anexo en el marco del cumplimiento del Objeto 6 del contrato CO-01056-2026.
+</p>
+
+<div class="footer-sign">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="width: 65%; font-size: 7.5pt; vertical-align: bottom;">
+        <strong>Certificación Técnica:</strong> Documento probatorio emitido bajo la normativa institucional de la Universidad de Cuenca para auditoría de Control Interno y descargo financiero de actividades.
+      </td>
+      <td style="width: 35%; text-align: center;">
+        <div class="sign-box">
+          <strong>Ing. Milton Rodrigo Muñoz Calle</strong><br>
+          Especialista Técnico RSA — Contrato CO-01056-2026<br>
+          Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA) | Universidad de Cuenca
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="page-num">Página 2 de 2 — Anexo 5 | CO-01056-2026</div>
+</div>
+
+</body>
+</html>

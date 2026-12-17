@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #1a202c; margin: 0; padding: 0; }
+  .header-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; border-bottom: 2px solid #0f2b48; padding-bottom: 4px; }
+  .header-table td { vertical-align: middle; padding: 2px 4px; }
+  .inst-title { font-size: 9.5pt; font-weight: 700; color: #0f2b48; text-transform: uppercase; letter-spacing: 0.3px; }
+  .inst-sub { font-size: 8pt; font-weight: 600; color: #2b6cb0; }
+  .badge-anexo { background: #0f2b48; color: #ffffff; font-size: 8.5pt; font-weight: 700; padding: 4px 8px; border-radius: 3px; text-align: center; display: inline-block; }
+  .meta-box { width: 100%; border: 1px solid #cbd5e0; background: #f7fafc; border-radius: 4px; padding: 4px 8px; margin-bottom: 8px; font-size: 7.8pt; }
+  .meta-grid { display: table; width: 100%; }
+  .meta-row { display: table-row; }
+  .meta-cell { display: table-cell; padding: 1.5px 6px; }
+  .meta-label { font-weight: 700; color: #2d3748; }
+  h2.sec-title { background: #0f2b48; color: #ffffff; font-size: 8.6pt; font-weight: 700; text-transform: uppercase; padding: 3px 6px; margin: 6px 0 4px 0; border-radius: 2px; letter-spacing: 0.2px; }
+  p { margin: 0 0 4px 0; text-align: justify; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin: 4px 0 6px 0; }
+  table.data-table th { background: #1a365d; color: #ffffff; padding: 3px 5px; font-weight: 600; border: 1px solid #2a4365; text-align: left; }
+  table.data-table td { border: 1px solid #cbd5e0; padding: 2.5px 5px; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .callout { background: #ebf8ff; border-left: 3px solid #3182ce; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .callout-alert { background: #fff5f5; border-left: 3px solid #e53e3e; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .code-block { background: #2d3748; color: #edf2f7; font-family: "Consolas", "Courier New", monospace; font-size: 7.2pt; padding: 4px 6px; border-radius: 3px; margin: 3px 0; line-height: 1.25; }
+  .page-break { page-break-before: always; }
+  .footer-sign { margin-top: 10px; border-top: 1px solid #a0aec0; padding-top: 6px; }
+  .sign-box { width: 250px; text-align: center; border-top: 1px solid #2d3748; margin: 55px auto 4px auto; padding-top: 4px; font-size: 7.8pt; }
+  ul { margin: 2px 0 4px 14px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .page-num { text-align: right; font-size: 7.2pt; color: #718096; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 4</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<div class="meta-box">
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Profesional:</span> Ing. Milton Rodrigo Muñoz Calle</div>
+      <div class="meta-cell"><span class="meta-label">Contrato:</span> CO-01056-2026</div>
+      <div class="meta-cell"><span class="meta-label">Periodo:</span> 01/11/2026 – 30/11/2026</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Objeto Contractual:</span> Objeto 5 (Red de sensores en presa)</div>
+      <div class="meta-cell"><span class="meta-label">Entregable:</span> Red Ad-Hoc y Despliegue Offline</div>
+      <div class="meta-cell"><span class="meta-label">Código:</span> RSA-EVI-2026-11-ANX04</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-title">1. Objeto Contractual y Alcance Técnico Pericial</h2>
+<p>
+En cumplimiento del Objeto Contractual N.º 5 (<em>"Administración de la red de sensores distribuidos en la presa, garantizando la recolección y transmisión precisa de datos en tiempo real"</em>), el presente anexo documenta la reactivación en campo de la red inalámbrica Ad-Hoc 802.11 IBSS (<strong>ADR-002</strong>) en los nodos <code>CON01</code> y <code>CHA2</code> de la presa de Chanlud, la validación de conectividad multihop hacia los coordinómetros ópticos de péndulos invertidos, el saneamiento de almacenamiento y nomenclatura en <code>DER-N3-X</code>, y la implementación del sistema de despliegue centralizado <em>offline</em> (<code>pull_coordinometro.py</code>).
+</p>
+
+<h2 class="sec-title">2. Diagnóstico Técnico y Conectividad Multihop en Campo</h2>
+<p>
+En la presa de Chanlud operan 12 coordinómetros ópticos (Raspberry Pi Zero con ejes X/Y por nivel, 3 niveles en cada margen) dentro de un ducto vertical de 1 m de diámetro, comunicándose mediante topología <em>multihop</em> en Canal 5 (2432 MHz, ESSID <code>REDRSAIOT</code>, celda <code>46:34:D6:59:B2:CB</code>). Durante el despliegue del Blueprint 1 en <code>CHA2</code> y <code>CON01</code>, se erradicaron bloqueos de <code>rfkill</code> y la retención en modo <code>managed</code> inducida por <code>10-wpa_supplicant</code>, migrando hacia comandos nativos <code>iw</code> (nl80211) y rutas estáticas <code>rutas_estaticas_der.sh</code> / <code>rutas_estaticas_izq.sh</code>.
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Nodo Destino</th><th>IP Estática</th><th>Tipo de Enlace</th><th>Latencia (RTT)</th><th>Estado / Hallazgo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>DER-N3-Y</code></td><td><code>192.168.10.30</code></td><td>Directo desde <code>CHA2</code></td><td>9,0 ms (0 % pérdida)</td><td>Operativo (Uptime 31 días; 467 MB en <code>/home/pi/resultados/</code>)</td></tr>
+    <tr><td><code>DER-N3-X</code></td><td><code>192.168.10.31</code></td><td>Directo desde <code>CHA2</code></td><td>8,0 ms (0 % pérdida)</td><td>Recuperado ~1 GB libre (load 4,03 → 0,32); MicroSD con sectores dañados</td></tr>
+    <tr><td><code>DER-N2-Y</code></td><td><code>192.168.10.20</code></td><td>Multihop vía <code>.30</code></td><td>13,6 ms (TTL=63)</td><td>Operativo (Uptime 31 días)</td></tr>
+    <tr><td><code>CON01 → N2/N1</code></td><td><code>.30/.31</code> y <code>.20/.21</code></td><td>Directo / Multihop</td><td>8,5 ms / 25,0 ms</td><td>Enlace verificado en margen izquierdo</td></tr>
+  </tbody>
+</table>
+
+<div class="callout-alert">
+  <strong>Anomalía de Hardware Detectada:</strong> En <code>DER-N3-X</code> se diagnosticó disco al 100 % y errores de E/S físicos (<code>print_req_error: I/O error dev mmcblk0 sector 12188863</code>). Tras purgar logs y caché (~1 GB recuperado), se programó la sustitución física preventiva de la MicroSD.
+</div>
+
+<div class="page-num">Página 1 de 2 — Anexo 4 | CO-01056-2026</div>
+
+<!-- PÁGINA 2 -->
+<div class="page-break"></div>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 4</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">3. Desarrollo Técnico: Sincronización y Despliegue Offline</h2>
+<p>
+Para automatizar la recolección fotográfica y el mantenimiento de software en los 12 coordinómetros (aislados de internet bajo Raspbian 9 Stretch ARMv6l, Python 3.5.3), se validaron en banco de pruebas (<code>CON01</code> ↔ <code>DER-N3-X</code>) dos componentes clave:
+</p>
+<ul>
+  <li><strong>Migración de nomenclatura y transporte Ad-Hoc:</strong> Se ejecutó <code>migrar_nombres_fotos.py</code> sobre 5.805 fotografías en <code>DER-N3-X</code> al estándar <code>&lt;ESTACION&gt;_YYYYMMDD_HHMMSS.jpg</code> (eliminando dos puntos incompatibles con Windows 11) y se validó <code>sincronizar_fotos_coordinometros.py</code> mediante <code>rsync -avz --partial</code> con purga remota atómica condicionada a código de retorno 0.</li>
+  <li><strong>Despliegue centralizado y dependencias <em>offline</em>:</strong> Se implementó <code>src/deploy/pull_coordinometro.py</code> (soporte <code>--lado DER|IZQ</code>, <code>--all</code>, <code>--update</code>) excluyendo <code>.git/</code> y conservando <code>coordinometro.json</code> y <code>.env</code>. Se versionó un <em>wheelhouse</em> de 74 KB (<code>paho-mqtt==1.6.1</code>) y se adaptó <code>update.sh --offline</code> con extracción automática vía <code>zipfile</code> al detectar ausencia de <code>venv/bin/pip</code> en Python 3.5.3.</li>
+</ul>
+
+<div class="code-block">
+# Despliegue por empuje desde Concentrador hacia coordinómetros sin acceso a internet<br>
+python3 ~/git/RSA-Coordinometro-Optico/src/deploy/pull_coordinometro.py DER-N3-X --update -v<br>
+python3 ~/git/RSA-Coordinometro-Optico/src/deploy/pull_coordinometro.py --lado DER --update  # Verificado: OK_IMPORTS (cv2, numpy, paho.mqtt.client)
+</div>
+
+<h2 class="sec-title">4. Especificaciones Técnicas y Criterios de Conformidad</h2>
+<ul>
+  <li><strong>Conectividad Ad-Hoc (ADR-002):</strong> Enlace estable con 0 % pérdida de paquetes y latencias &lt; 25 ms en saltos multihop, con autenticación SSH RSA 4096 sin contraseña y <code>ssh_config</code> unificado para los 12 nodos.</li>
+  <li><strong>Despliegue Offline Verificado:</strong> Validación <code>[5/5] OK_IMPORTS</code> (<code>cv2</code>, <code>numpy</code>, <code>paho.mqtt.client</code>) en <code>DER-N3-X</code> y tolerancia a nodos desconectados en ejecución por lotes (<code>--lado DER --update</code>).</li>
+</ul>
+
+<h2 class="sec-title">5. Certificación Pericial de Responsabilidad Técnica</h2>
+<p>
+Se certifica la veracidad y rigor técnico de las pruebas de campo, métricas de conectividad, scripts de sincronización y despliegue <em>offline</em> documentados en este anexo en el marco del cumplimiento del Objeto 5 del contrato CO-01056-2026.
+</p>
+
+<div class="footer-sign">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="width: 65%; font-size: 7.5pt; vertical-align: bottom;">
+        <strong>Certificación Técnica:</strong> Documento probatorio emitido bajo la normativa institucional de la Universidad de Cuenca para auditoría de Control Interno y descargo financiero de actividades.
+      </td>
+      <td style="width: 35%; text-align: center;">
+        <div class="sign-box">
+          <strong>Ing. Milton Rodrigo Muñoz Calle</strong><br>
+          Especialista Técnico RSA — Contrato CO-01056-2026<br>
+          Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA) | Universidad de Cuenca
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="page-num">Página 2 de 2 — Anexo 4 | CO-01056-2026</div>
+</div>
+
+</body>
+</html>

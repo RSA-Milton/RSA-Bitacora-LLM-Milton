@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 12mm 12mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 8.0pt;
+    line-height: 1.30;
+    color: #1a202c;
+    margin: 0;
+    padding: 0;
+  }
+  .header-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 5px;
+    border-bottom: 2px solid #0f2b48;
+    padding-bottom: 4px;
+  }
+  .header-table td { vertical-align: middle; padding: 2px 4px; }
+  .inst-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #0f2b48;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .inst-sub {
+    font-size: 8.0pt;
+    font-weight: 600;
+    color: #2b6cb0;
+  }
+  .badge-anexo {
+    background: #0f2b48;
+    color: #ffffff;
+    font-size: 8.2pt;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-align: center;
+    display: inline-block;
+  }
+  .meta-box {
+    width: 100%;
+    border: 1px solid #cbd5e0;
+    background: #f7fafc;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-bottom: 6px;
+    font-size: 7.7pt;
+  }
+  .meta-grid { display: table; width: 100%; }
+  .meta-row { display: table-row; }
+  .meta-cell { display: table-cell; padding: 1.5px 5px; }
+  .meta-label { font-weight: 700; color: #2d3748; }
+  
+  h2.sec-title {
+    background: #0f2b48;
+    color: #ffffff;
+    font-size: 8.3pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2.5px 6px;
+    margin: 6px 0 3px 0;
+    border-radius: 2px;
+    letter-spacing: 0.2px;
+  }
+  h3.sub-title {
+    font-size: 7.9pt;
+    font-weight: 700;
+    color: #1a365d;
+    border-bottom: 1.2px solid #2b6cb0;
+    padding-bottom: 1px;
+    margin: 4px 0 2px 0;
+  }
+  p { margin: 0 0 3.5px 0; text-align: justify; }
+  
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+    margin: 3px 0 5px 0;
+  }
+  table.data-table th {
+    background: #1a365d;
+    color: #ffffff;
+    padding: 3px 4px;
+    font-weight: 600;
+    border: 1px solid #2a4365;
+    text-align: left;
+  }
+  table.data-table td {
+    border: 1px solid #cbd5e0;
+    padding: 2px 4px;
+  }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  
+  .badge-exec {
+    background: #c6f6d5;
+    color: #22543d;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 7.0pt;
+    display: inline-block;
+  }
+  .badge-noexec {
+    background: #fed7d7;
+    color: #742a2a;
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 7.0pt;
+    display: inline-block;
+  }
+  .callout {
+    background: #ebf8ff;
+    border-left: 3px solid #3182ce;
+    padding: 3px 6px;
+    margin: 3px 0;
+    font-size: 7.5pt;
+    border-radius: 0 3px 3px 0;
+  }
+  .callout-alert {
+    background: #fffaf0;
+    border-left: 3px solid #dd6b20;
+    padding: 3px 6px;
+    margin: 3px 0;
+    font-size: 7.5pt;
+    border-radius: 0 3px 3px 0;
+  }
+  .page-break { page-break-before: always; }
+  .sign-box {
+    width: 260px;
+    text-align: center;
+    border-top: 1px solid #2d3748;
+    margin: 52px auto 4px auto;
+    padding-top: 4px;
+    font-size: 7.8pt;
+  }
+  ul { margin: 1px 0 3px 12px; padding: 0; }
+  li { margin-bottom: 1.5px; }
+  .page-num {
+    text-align: right;
+    font-size: 7.0pt;
+    color: #718096;
+    margin-top: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 72%;">
+      <div class="inst-title">UNIVERSIDAD DE CUENCA</div>
+      <div class="inst-sub">DEPARTAMENTO DE INGENIERÍA CIVIL | RED SÍSMICA DEL AUSTRO (RSA)</div>
+    </td>
+    <td style="width: 28%; text-align: right;">
+      <div class="badge-anexo">PLAN DE ACCIÓN TÉCNICO</div>
+    </td>
+  </tr>
+</table>
+
+<div class="meta-box">
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">DOCUMENTO:</span> REVISIÓN DE AVANCES Y PLAN DE ACCIÓN 2026</div>
+      <div class="meta-cell"><span class="meta-label">CONTRATO:</span> CO-01056-2026</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">PROFESIONAL:</span> Ing. Milton Rodrigo Muñoz Calle</div>
+      <div class="meta-cell"><span class="meta-label">MARCO:</span> Convenio ELECAUSTRO S.A. – UCuenca</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">VIGENCIA:</span> 16/04/2026 – 31/12/2026 (9 meses)</div>
+      <div class="meta-cell"><span class="meta-label">PERÍODO REVISADO:</span> Abril – Octubre 2026 (7 meses)</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">DIRECTOR PROYECTO:</span> Ing. Esteban Remigio Sánchez Cordero</div>
+      <div class="meta-cell"><span class="meta-label">FECHA DE CORTE:</span> 13 de noviembre de 2026</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-title">1. OBJETO Y CONTEXTO DEL DOCUMENTO</h2>
+<p>
+El presente documento consolida la auditoría técnica de los avances efectuados en los <strong>7 objetos contractuales</strong> estipulados en la Cláusula Segunda del Contrato de Servicios Profesionales No. <strong>CO-01056-2026</strong> durante el período comprendido entre <strong>abril y octubre de 2026</strong>. Asimismo, integra el salto técnico verificado durante las primeras semanas de noviembre y define el <strong>Plan de Acción Operativo y de Liquidación</strong> para los meses de <strong>noviembre y diciembre de 2026</strong>, de cara a la terminación ordinaria del plazo contractual (31 de diciembre de 2026) y la emisión del Informe Final de Actividades (directriz FOR-10).
+</p>
+
+<h2 class="sec-title">2. MATRIZ DE ESTADO MENSUAL POR OBJETO CONTRACTUAL (ABRIL – OCTUBRE 2026)</h2>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="width: 4%;">#</th>
+      <th style="width: 40%;">Objeto Contractual</th>
+      <th style="width: 6%; text-align: center;">Abr</th>
+      <th style="width: 6%; text-align: center;">May</th>
+      <th style="width: 6%; text-align: center;">Jun</th>
+      <th style="width: 6%; text-align: center;">Jul</th>
+      <th style="width: 6%; text-align: center;">Ago</th>
+      <th style="width: 6%; text-align: center;">Sep</th>
+      <th style="width: 6%; text-align: center;">Oct</th>
+      <th style="width: 14%; text-align: center;">Cumplimiento</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">1</td>
+      <td><strong>Estaciones de 6 componentes:</strong> Ensamblado, configuración e instalación con arquitecturas IoT.</td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center; font-weight: 700; color: #c53030;">0% (0/7 m)</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">2</td>
+      <td><strong>Autodetección de eventos:</strong> Técnicas de machine learning (GPD) y datos en tiempo real.</td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center; font-weight: 700; color: #2b6cb0;">57% (4/7 m)</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">3</td>
+      <td><strong>Acelerógrafos de 3 componentes:</strong> Ensamblado, configuración, resiliencia e integración a la red.</td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center; font-weight: 700; color: #22543d;">86% (6/7 m)</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">4</td>
+      <td><strong>Variables estáticas en presas:</strong> Sistemas automatizados de auscultación (Elecaustro).</td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center; font-weight: 700; color: #2b6cb0;">57% (4/7 m)</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">5</td>
+      <td><strong>Red de sensores en presas:</strong> Administración, recolección y transmisión TR (Coordinómetros).</td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center; font-weight: 700; color: #c53030;">14% (1/7 m)</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">6</td>
+      <td><strong>Gestión y preservación de datos:</strong> Almacenamiento local, Store & Forward y respaldos.</td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center; font-weight: 700; color: #22543d;">71% (5/7 m)</td>
+    </tr>
+    <tr>
+      <td style="text-align: center; font-weight: 700;">7</td>
+      <td><strong>Visualización y monitoreo operativo:</strong> Protocolos de telemetría ligera y analítica web.</td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-exec">Sí</span></td>
+      <td style="text-align: center;"><span class="badge-noexec">No</span></td>
+      <td style="text-align: center; font-weight: 700; color: #2b6cb0;">57% (4/7 m)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Diagnóstico Global del Período:</strong> Los Objetos 3 y 6 presentan el mayor grado de ejecución continua y estabilidad (86% y 71%), consolidando el software base y la resiliencia de la red sísmica. Los Objetos 2 y 7 (57%) alcanzaron plena operatividad productiva, pasando a régimen de mantenimiento pasivo en septiembre-octubre. Los Objetos 1 y 5 enfrentaron restricciones materiales por importación de componentes y partes técnicas de taller, postergándose formalmente bajo justificaciones técnicas en cada período.
+</div>
+
+<h2 class="sec-title">3. SÍNTESIS DE AVANCES Y LOGROS TÉCNICOS POR OBJETO (ABRIL – OCTUBRE)</h2>
+<p><strong>• Objeto 1 (Estaciones 6 comp):</strong> No ejecutado en campo por desabastecimiento de componentes electrónicos importados para digitalizadores multicanal. Se mantuvieron auditorías periódicas de compatibilidad de arquitectura IoT y requerimientos de firmware.</p>
+<p><strong>• Objeto 2 (Autodetección ML):</strong> Implementación de inferencia sismológica GPD en tiempo real en Raspberry Pi mediante <code>gpd_stream_worker.py</code> (TensorFlow Lite, downsampling 250 a 100 Hz, filtro Butterworth y cooldown de 30 s, ADR-010). Creación del servicio correlador regional MQTT en Docker para activación coordinada ante detecciones concurrentes en una ventana de 10 s, operando de forma continua y estable.</p>
+<p><strong>• Objeto 3 (Acelerógrafos 3 comp):</strong> Blindaje operativo del pipeline de adquisición bajo systemd con reinicio en 5 s, reseteo físico por hardware del dsPIC33 vía MCLR y espera activa de sincronización horaria <code>wait_for_ntp.sh</code> (redujo 44% tiempo de arranque, ADR-018). Refactorización algorítmica profunda de <code>binary_to_mseed.py</code> (ADR-026) que redujo la conversión de horas a ~0.95 s/hora eliminando el livelock de CPU por gaps temporales. Blindaje ante cortes de energía y tramas truncadas (ADR-027, recuperación de 52m 58s de señal previa a apagones). Restablecimiento y auditoría forense de CHA02, ensamble de TENG y formulación de red SHM en Daisy Chain RS-485 con KiCad 10.</p>
+<p><strong>• Objeto 4 (Variables estáticas presas):</strong> Prospección geoeléctrica en la presa de Labrado. Prototipado del sensor ultrasónico milimétrico en ESP32 con MicroPython (FFT ulab y compensación térmica DS18B20). Formulación de especificaciones de ingeniería del sistema electromecánico multiplexado de 24 canales para galgas extensométricas de presas (planificacion-12.md: ESP32 + PIC16F628A + ADC HX711 24 bits + RS-232 SCADA).</p>
+
+<div class="page-num">Página 1 de 3</div>
+<div class="page-break"></div>
+
+<!-- PÁGINA 2 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 72%;">
+      <div class="inst-title">UNIVERSIDAD DE CUENCA</div>
+      <div class="inst-sub">DEPARTAMENTO DE INGENIERÍA CIVIL | RED SÍSMICA DEL AUSTRO (RSA)</div>
+    </td>
+    <td style="width: 28%; text-align: right;">
+      <div class="badge-anexo">PLAN DE ACCIÓN TÉCNICO</div>
+    </td>
+  </tr>
+</table>
+
+<p><strong>• Objeto 5 (Red de sensores en presas / Coordinómetros):</strong> Pospuesto de mayo a octubre por desabastecimiento de componentes electrónicos y módulos de recolección para los coordinómetros de la presa de Chanlud. Se mantuvo la conectividad perimetral y administración remota SSH mediante Tailscale establecida en abril.</p>
+<p><strong>• Objeto 6 (Gestión y preservación de datos):</strong> Implementación de búfer circular en tiempo real (<code>RingBufferStore</code>) y daemon <code>stream_processor.py</code> con auto-recuperación (ADR-006). Gobernanza de eventos extraídos y mecanismo Store & Forward en <code>gestor_archivos_acq.py</code> con Principio de Registro Espejo (ADR-021/022). Evacuación masiva de 1.934 archivos retenidos (2.65 GB) en CHA02. Desarrollo de <code>procesar_y_subir_pendientes.py</code> con control de retro-presión (Backpressure) y verificación DNS fail-fast (releases v4.5.3/v4.5.4). Blindaje contra swap thrashing por contienda de concurrencia (ADR-024) y control dinámico de espacio en disco (ADR-025, de 96% a 10% de ocupación en DEV00). Respaldo automatizado de InfluxDB v2 a Google Drive mediante unidades systemd timer.</p>
+<p><strong>• Objeto 7 (Visualización y telemetría):</strong> Desarrollo y repotenciación del sistema analítico <code>event-analyzer</code> en Streamlit con <code>plotly-resampler</code> (payload inicial optimizado de >200 MB a <2 MB). Consolidación del monitoreo jerárquico en Grafana (SeismicMonitor v8 y Health Dashboard v13 con 18 paneles colapsables, ADR-019). Unificación de cadencia de telemetría a 300 s con ráfaga coherente y señal de Heartbeat retenida (ADR-023). Saneamiento de series históricas migrando 234.439 puntos hacia TEST/TENG.</p>
+
+<h2 class="sec-title">4. ESTADO SITUACIONAL Y SALTO TÉCNICO EN NOVIEMBRE 2026</h2>
+<p>
+Durante la primera quincena de noviembre de 2026 se ejecutaron acciones determinantes que destrabaron los principales frentes técnicos del proyecto:
+</p>
+<ul>
+  <li><strong>Unificación y Despliegue de `RSA-Monitor-Sismico` v1.1.0 (ADR-028):</strong> Migración desde el repositorio histórico hacia el stack unificado institucional en <code>server-ubuntu</code>. Centralización de los 6 microservicios (InfluxDB, Telegraf, Grafana, Event Analyzer, Node-RED y Correlator) en una sola red Docker Compose. Migración y puesta en producción del servidor espejo remoto <code>parmontserver</code> vía Tailscale.</li>
+  <li><strong>Rediseño Distribuido de `RSA-Concentrador-Presas` (ADR-001):</strong> Superación de la arquitectura monolítica en C mediante el desacoplamiento en Concentrador Central y Concentradores Periféricos con adaptadores industriales USB-RS485 ZK-U485 (Modbus RTU en Python).</li>
+  <li><strong>Reactivación Técnica de Coordinómetros (Presa de Chanlud):</strong> Verificación experimental exitosa en <code>CON01</code> de la red Ad-Hoc 802.11 IBSS Canal 5 (<code>REDRSAIOT</code>) en el ducto vertical de péndulos invertidos (N2 directo con RTT ~8.5 ms y N1 multihop con RTT ~25 ms). Aprobación del rol de pasarela Ad-Hoc en el acelerógrafo <code>CHA2</code> sin afectación a la adquisición sísmica continua.</li>
+  <li><strong>Emisión de Blueprints de Presas:</strong> Formalización de la suite de 5 Blueprints (BP1: Coordinómetros Ad-Hoc/Drive; BP2: Telemetría MQTT/VPS; BP3: RS-485 Modbus RTU/CSV; BP4: NTP Estrato 1 GPS/PPS; BP5: Watchdogs y resiliencia).</li>
+</ul>
+
+<h2 class="sec-title">5. PLAN DE ACCIÓN Y PROYECCIONES: NOVIEMBRE Y DICIEMBRE 2026</h2>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="width: 18%;">Objeto Contractual</th>
+      <th style="width: 41%;">Hitos Operativos - Noviembre 2026</th>
+      <th style="width: 41%;">Hitos de Cierre y Liquidación - Diciembre 2026</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Estaciones 6 comp</strong></td>
+      <td>• Balance formal del estado de compras e importaciones.<br>• Pruebas preliminares de comunicación IoT en banco si arriban partes. En caso contrario, emisión de justificación técnica formal de fuerza mayor por suministros institucionales.</td>
+      <td>• Elaboración de especificaciones técnicas consolidadas de hardware y firmware multicanal.<br>• Actas de entrega/recepción de inventario de componentes existentes para liquidación del contrato.</td>
+    </tr>
+    <tr>
+      <td><strong>2. Autodetección ML</strong></td>
+      <td>• Monitoreo continuo de <code>rsa-correlator</code> bajo el nuevo stack v1.1.0 en servidor central.<br>• Verificación de alertas sismológicas reales concurrentes en tiempo real y registro en InfluxDB.</td>
+      <td>• Consolidación estadística de desempeño (sensibilidad, falsos positivos y tiempos de respuesta).<br>• Incorporación de métricas analíticas al Informe Final.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Acelerógrafos 3 comp</strong></td>
+      <td>• Verificación de estabilidad en producción (v4.5.4) en toda la flota (CHA01, CHA02, TENG, DEV00).<br>• Ensayos de laboratorio del protocolo de sincronización RS-485 para red SHM (Doble búfer Ping-Pong).</td>
+      <td>• Auditoría final del parque de estaciones operativas en campo.<br>• Elaboración de manuales de mantenimiento correctivo/preventivo y entrega de esquemáticos KiCad.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Variables estáticas</strong></td>
+      <td>• Implementación del Blueprint 3 en <code>RSA-Concentrador-Presas</code> (maestro Modbus RTU en Python).<br>• Validación en banco de pruebas de la etapa de conmutación de galgas y ADC HX711 (24 canales).</td>
+      <td>• Protocolo de pruebas integradas y entrega de especificaciones completas a Elecaustro.<br>• Manual de operación del sistema multiplexor.</td>
+    </tr>
+    <tr>
+      <td><strong>5. Sensores distribuidos</strong></td>
+      <td>• Despliegue del Blueprint 1: automatización del enlace Ad-Hoc en <code>CON01</code> y <code>CHA2</code>.<br>• Extracción programada de fotografías de coordinómetros de Chanlud y sincronización desatendida a Drive.</td>
+      <td>• Verificación de estabilidad de la serie temporal fotográfica continua de los péndulos invertidos.<br>• Reporte consolidado de auscultación en el Informe Final.</td>
+    </tr>
+    <tr>
+      <td><strong>6. Gestión de datos</strong></td>
+      <td>• Consolidación del mecanismo Store & Forward en estaciones de presa bajo archivos CSV rotativos.<br>• Verificación de políticas de retención y cuotas en la nube.</td>
+      <td>• Auditoría integral de integridad de trazas MiniSEED y bases de datos históricas en Google Drive.<br>• Certificación de almacenamiento sin pérdidas.</td>
+    </tr>
+    <tr>
+      <td><strong>7. Visualización y telemetría</strong></td>
+      <td>• Validación operativa del tablero Grafana y panel Node-RED unificados en <code>RSA-Monitor-Sismico</code>.<br>• Certificación de la réplica pasiva en <code>parmontserver</code>.</td>
+      <td>• Ajustes finales de interfaz de usuario institucional y tableros analíticos para fiscalización.<br>• Entrega de credenciales, repositorios y accesos.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-num">Página 2 de 3</div>
+<div class="page-break"></div>
+
+<!-- PÁGINA 3 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 72%;">
+      <div class="inst-title">UNIVERSIDAD DE CUENCA</div>
+      <div class="inst-sub">DEPARTAMENTO DE INGENIERÍA CIVIL | RED SÍSMICA DEL AUSTRO (RSA)</div>
+    </td>
+    <td style="width: 28%; text-align: right;">
+      <div class="badge-anexo">PLAN DE ACCIÓN TÉCNICO</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">6. ESTRATEGIA DE CIERRE, DOCUMENTACIÓN Y LIQUIDACIÓN CONTRACTUAL</h2>
+<p>
+Para garantizar la liquidación favorable y oportuna del Contrato No. <strong>CO-01056-2026</strong> ante el Administrador del Contrato, la Dirección del Proyecto de Investigación y la Dirección Financiera de la Universidad de Cuenca, se define el siguiente cronograma de entregables institucionales:
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="width: 22%;">Entregable / Documento</th>
+      <th style="width: 18%;">Fecha Límite</th>
+      <th style="width: 25%;">Destino / Repositorio</th>
+      <th style="width: 35%;">Alcance y Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Informe de Labores Noviembre 2026</strong></td>
+      <td>30 de noviembre de 2026</td>
+      <td>Drive: <code>11 noviembre/</code><br>Git: <code>informes/2026/11_informe.txt</code></td>
+      <td>Reporte mensual continuo consolidando la reactivación de coordinómetros de Chanlud, la migración a <code>RSA-Monitor-Sismico</code> y avances de presas.</td>
+    </tr>
+    <tr>
+      <td><strong>Anexos Técnicos Noviembre (FOR-10)</strong></td>
+      <td>02 de diciembre de 2026</td>
+      <td>Drive: <code>Evidencias/2026/11/</code><br>Git: <code>informes/2026/anexos/</code></td>
+      <td>Anexos periciales independientes en PDF para firma electrónica de los objetos ejecutados en el mes (Obj. 2, 3, 5, 6 y 7).</td>
+    </tr>
+    <tr>
+      <td><strong>Informe de Labores Diciembre 2026</strong></td>
+      <td>28 de diciembre de 2026</td>
+      <td>Drive: <code>12 diciembre/</code><br>Git: <code>informes/2026/12_informe.txt</code></td>
+      <td>Reporte del último período mensual, cerrando labores técnicas operativas y operabilidad de campo.</td>
+    </tr>
+    <tr>
+      <td><strong>INFORME FINAL DE ACTIVIDADES 2026</strong></td>
+      <td>30 de diciembre de 2026</td>
+      <td>Drive: <code>031 Final/</code><br>Formato Word y PDF suscrito</td>
+      <td>Documento maestro de liquidación contractual (FOR-10) que consolida el cumplimiento integral de los 9 meses del contrato civil.</td>
+    </tr>
+    <tr>
+      <td><strong>Acta de Entrega-Recepción y Cierre</strong></td>
+      <td>31 de diciembre de 2026</td>
+      <td>Archivo institucional UCuenca / Elecaustro</td>
+      <td>Suscripción conjunta del acta definitiva entre el Profesional y el Director del Proyecto (Ing. Esteban Sánchez Cordero).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout-alert">
+  <strong>Recomendación Administrativa de Mitigación (Objeto 1):</strong> Dado que el Objeto 1 no contó con la provisión material de piezas de importación a lo largo de todo el año, es prioritario adjuntar al Informe Final el informe técnico circunstanciado que certifique el desarrollo a nivel de arquitectura, compatibilidad y software base, deslindando responsabilidad por restricciones presupuestarias o de logística externa de compras de la entidad.
+</div>
+
+<h2 class="sec-title">7. CERTIFICACIÓN PERICIAL DE RESPONSABILIDAD TÉCNICA</h2>
+<p>
+El profesional certifica que los datos, diagnósticos, tablas métricas y cronogramas presentados en este plan de acción reflejan de manera fidedigna la realidad técnica, operativa y documental del proyecto al 13 de noviembre de 2026. Los desarrollos y arquitecturas descritos han sido validados rigurosamente en campo y repositorios institucionales, comprometiendo su prosecución técnica conforme a las normas de buena práctica de ingeniería.
+</p>
+
+<p style="text-align: right; margin-top: 10px; font-weight: 600; color: #2d3748;">
+  Cuenca, 13 de noviembre de 2026.
+</p>
+
+<div class="sign-box">
+  <div style="font-weight: 700; color: #0f2b48;">ING. MILTON RODRIGO MUÑOZ CALLE</div>
+  <div style="color: #4a5568;">C.I. 0104427638</div>
+  <div style="font-weight: 600; color: #2b6cb0; font-size: 7.2pt; margin-top: 2px;">Técnico de Investigación - Red Sísmica del Austro</div>
+  <div style="font-size: 6.8pt; color: #718096; margin-top: 1px;">Universidad de Cuenca - Contrato CO-01056-2026</div>
+</div>
+
+<div class="page-num" style="margin-top: 15px;">Página 3 de 3</div>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #1a202c; margin: 0; padding: 0; }
+  .header-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; border-bottom: 2px solid #0f2b48; padding-bottom: 4px; }
+  .header-table td { vertical-align: middle; padding: 2px 4px; }
+  .inst-title { font-size: 9.5pt; font-weight: 700; color: #0f2b48; text-transform: uppercase; letter-spacing: 0.3px; }
+  .inst-sub { font-size: 8pt; font-weight: 600; color: #2b6cb0; }
+  .badge-anexo { background: #0f2b48; color: #ffffff; font-size: 8.5pt; font-weight: 700; padding: 4px 8px; border-radius: 3px; text-align: center; display: inline-block; }
+  .meta-box { width: 100%; border: 1px solid #cbd5e0; background: #f7fafc; border-radius: 4px; padding: 4px 8px; margin-bottom: 8px; font-size: 7.8pt; }
+  .meta-grid { display: table; width: 100%; }
+  .meta-row { display: table-row; }
+  .meta-cell { display: table-cell; padding: 1.5px 6px; }
+  .meta-label { font-weight: 700; color: #2d3748; }
+  h2.sec-title { background: #0f2b48; color: #ffffff; font-size: 8.6pt; font-weight: 700; text-transform: uppercase; padding: 3px 6px; margin: 6px 0 4px 0; border-radius: 2px; letter-spacing: 0.2px; }
+  p { margin: 0 0 4px 0; text-align: justify; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin: 4px 0 6px 0; }
+  table.data-table th { background: #1a365d; color: #ffffff; padding: 3px 5px; font-weight: 600; border: 1px solid #2a4365; text-align: left; }
+  table.data-table td { border: 1px solid #cbd5e0; padding: 2.5px 5px; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .callout { background: #ebf8ff; border-left: 3px solid #3182ce; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .code-block { background: #2d3748; color: #edf2f7; font-family: "Consolas", "Courier New", monospace; font-size: 7.2pt; padding: 4px 6px; border-radius: 3px; margin: 3px 0; line-height: 1.25; }
+  .page-break { page-break-before: always; }
+  .footer-sign { margin-top: 10px; border-top: 1px solid #a0aec0; padding-top: 6px; }
+  .sign-box { width: 250px; text-align: center; border-top: 1px solid #2d3748; margin: 55px auto 4px auto; padding-top: 4px; font-size: 7.8pt; }
+  ul { margin: 2px 0 4px 14px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .page-num { text-align: right; font-size: 7.2pt; color: #718096; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 3</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<div class="meta-box">
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Profesional:</span> Ing. Milton Rodrigo Muñoz Calle</div>
+      <div class="meta-cell"><span class="meta-label">Contrato:</span> CO-01056-2026</div>
+      <div class="meta-cell"><span class="meta-label">Periodo:</span> 01/11/2026 – 30/11/2026</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Objeto Contractual:</span> Objeto 4 (Variables estáticas en presas)</div>
+      <div class="meta-cell"><span class="meta-label">Entregable:</span> Labrado y Concentrador Presas</div>
+      <div class="meta-cell"><span class="meta-label">Código:</span> RSA-EVI-2026-11-ANX03</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-title">1. Objeto Contractual y Alcance Técnico Pericial</h2>
+<p>
+En cumplimiento del Objeto Contractual N.º 4 (<em>"Configuración, instalación y mantenimiento de los sistemas desarrollados para el monitoreo automatizado de variables estáticas en las presas propiedad de Elecaustro"</em>), este anexo documenta las tareas de prospección geoeléctrica ejecutadas en campo en la represa de <strong>Labrado</strong> y el rediseño arquitectónico integral del sistema <code>RSA-Concentrador-Presas</code> hacia una plataforma distribuida por roles (<strong>ADR-001</strong>) con desacoplamiento de <em>runtime</em> validado en laboratorio (<strong>ADR-029 / ADR-003</strong>).
+</p>
+
+<h2 class="sec-title">2. Diagnóstico Técnico, Arquitectura y Estado Inicial</h2>
+<p>
+La auditoría del sistema legado de monitoreo en presas evidenció una arquitectura monolítica centralizada en código C (<code>LeerSensorNivel.c</code>, <code>ResetConcentrador.c</code>) dependiente de librerías obsoletas (<code>libbcm2835</code> y <code>wiringPi</code>) y de una placa HAT SPI propietaria con microcontrolador <code>PIC18F25K22</code>. Para superar las limitaciones de mantenibilidad, escalabilidad y seguridad perimetral, se definió la transición hacia nodos distribuidos por rol y bus industrial RS-485 con protocolo Modbus RTU estándar en Python.
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Componente / Capa</th><th>Arquitectura Legada</th><th>Nueva Arquitectura Distribuida (ADR-001)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Topología de Nodos</td><td>Entidad única monolítica centralizada</td><td>Roles modulares: <code>central</code>, <code>periferico</code> y <code>gateway_adhoc</code></td></tr>
+    <tr><td>Interfaz de Sensores</td><td>HAT SPI propietario (<code>PIC18F25K22</code>) y código C</td><td>Adaptadores USB-RS485 <code>ZK-U485</code> (<code>CH340G</code>/<code>MAX485</code>, <code>ch341.ko</code>) + Modbus RTU Python</td></tr>
+    <tr><td>Seguridad Perimetral</td><td>Exposición directa de nodos de campo</td><td>Modelo bastión en Concentrador Central; acceso a galerías vía <code>ProxyJump</code></td></tr>
+    <tr><td>Almacenamiento Local</td><td>Acoplado al directorio del repositorio Git</td><td>Jerarquía tripartita: <code>*_GIT_ROOT</code>, <code>*_LOCAL_ROOT</code>, <code>*_DATA_DIR</code> y CSV rotativo</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Prospección Geoeléctrica en Presa Labrado:</strong> De forma complementaria al rediseño de software y hardware de los concentradores, se ejecutaron jornadas de prospección geoeléctrica en campo en la represa de Labrado para la caracterización y monitoreo de variables de la estructura.
+</div>
+
+<div class="page-num">Página 1 de 2 — Anexo 3 | CO-01056-2026</div>
+
+<!-- PÁGINA 2 -->
+<div class="page-break"></div>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 3</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">3. Desarrollo Técnico, Blueprints y Validación en Laboratorio</h2>
+<p>
+Se diseñó y formalizó la suite completa de <strong>5 Blueprints de Ingeniería</strong> en <code>docs/blueprints/</code> para gobernar los subsistemas de auscultación en presas de Elecaustro, y se ejecutó en banco de pruebas (<code>SERVER-Pi</code>) la validación de la jerarquía tripartita de directorios, la resolución dinámica de variables <code>${RSA_*}</code> en Python, el deserializador tolerante <code>LeerArchivoJSON.py</code> y el soporte multi-rol mediante listas en <code>concentrador.json</code> (<code>"roles": ["periferico", "gateway_adhoc"]</code>).
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Blueprint</th><th>Subsistemas Cubiertos</th><th>Tecnología / Protocolo Clave</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Blueprint 1</strong></td><td>Red Ad-Hoc 802.11, coordinómetros y respaldo Drive</td><td>Comandos nativos <code>iw</code> (nl80211), <code>rsync</code> y ZIP mensual</td></tr>
+    <tr><td><strong>Blueprint 2</strong></td><td>Telemetría operativa y puente hacia VPS central</td><td>MQTT con broker bridge seguro y métricas de estado</td></tr>
+    <tr><td><strong>Blueprint 3</strong></td><td>Bus de sensores estáticos y almacenamiento temporal</td><td>Modbus RTU sobre USB-RS485 (<code>ZK-U485</code>) y buffer CSV rotativo</td></tr>
+    <tr><td><strong>Blueprint 4</strong></td><td>Sincronización horaria, aislamiento y despliegue</td><td>Servicio NTP Estrato 1 con GPS/PPS y orquestación controlada</td></tr>
+    <tr><td><strong>Blueprint 5</strong></td><td>Resiliencia operativa y gestión de disco</td><td>Watchdogs de servicio y housekeeping heredados de <code>RSA-Acelerografo</code></td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec-title">4. Especificaciones Técnicas y Criterios de Conformidad</h2>
+<ul>
+  <li><strong>Prospección de Campo:</strong> Ejecución satisfactoria de tareas de prospección geoeléctrica en la presa de Labrado.</li>
+  <li><strong>Desacoplamiento de Runtime (ADR-029 / ADR-003):</strong> Actualizaciones de código mediante <code>update.sh</code> sin sobrescribir configuraciones de campo (<code>concentrador.json</code>) ni duplicar datos históricos.</li>
+  <li><strong>Eliminación de Dependencias Obsoletas:</strong> Retiro definitivo de <code>libbcm2835</code> y <code>wiringPi</code> en favor de soporte nativo del kernel Linux (<code>ch341.ko</code>) para RS-485.</li>
+</ul>
+
+<h2 class="sec-title">5. Certificación Pericial de Responsabilidad Técnica</h2>
+<p>
+Se certifica la veracidad y rigor técnico de los registros de ingeniería, diseños arquitectónicos y pruebas de laboratorio documentados en este anexo técnico en el marco del cumplimiento del Objeto 4 del contrato CO-01056-2026.
+</p>
+
+<div class="footer-sign">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="width: 65%; font-size: 7.5pt; vertical-align: bottom;">
+        <strong>Certificación Técnica:</strong> Documento probatorio emitido bajo la normativa institucional de la Universidad de Cuenca para auditoría de Control Interno y descargo financiero de actividades.
+      </td>
+      <td style="width: 35%; text-align: center;">
+        <div class="sign-box">
+          <strong>Ing. Milton Rodrigo Muñoz Calle</strong><br>
+          Especialista Técnico RSA — Contrato CO-01056-2026<br>
+          Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA) | Universidad de Cuenca
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="page-num">Página 2 de 2 — Anexo 3 | CO-01056-2026</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+1. Ensamblado, configuración e instalación de estaciones digitales con 6 componentes para la actualización y ampliación de la red de monitoreo sísmico, integrando arquitecturas IoT para la transmisión distribuida de datos.
+•	Estado: Ejecutado
+
+•	Arquitectura y migración PCB a 4 capas: Se modernizó el módulo Digitalizador ADC de 24 bits para estaciones de 6 componentes (ADS131M04, INA128UA, OPA4197IDR, ESP32-WROOM-32U, interfaz Raspberry Pi 40 pines y sensores ADXL355/BME280) migrando a un stackup industrial de 4 capas (85,70 × 106,25 mm) con planos dedicados GND/AGND y potencia, sustituyendo componentes THT obsoletos por equivalentes SMD (LT8330ES6#TRPBF, MP2338GTL-Z).
+•	Saneamiento EDA y corrección de pinouts: Se realizó depuración estructural S-Expression de huellas y esquemáticos, eliminando 96 junctions invisibles y 13 huellas erróneas, y ejecutando la migración crítica de los amplificadores de instrumentación a INA128UA (SOIC-8) tras detectar incompatibilidad de pinout en la huella previa.
+•	Integridad analógica y validación eléctrica (ERC): Se incorporaron condensadores diferenciales anti-kickback de 1 nF C0G/NP0 en las entradas del ADC, se definieron netclasses industriales (Power_Main, Power_Logic, ANALOG_IN), se ajustaron los rieles de alimentación filtrados y se resolvieron cortocircuitos de diseño alcanzando 0 errores ERC.
+
+2. Implementación de funcionalidades de autodetección de eventos mediante técnicas basadas en machine learning y acceso a datos en tiempo real.
+•	Estado: No ejecutado en el presente mes.
+•	Justificación: Los módulos de autodetección sísmica basados en aprendizaje profundo (GPD) y el correlador regional mantuvieron una operación continua y estable tras su migración al repositorio unificado RSA-Monitor-Sismico (validando en vivo la detección de fase P en DEV0 con probabilidad 0.9923), sin requerir modificaciones algorítmicas ni nuevos desarrollos durante el periodo.
+•	Mes previsto de cumplimiento: Diciembre.
+
+3. Ensamblado, configuración e instalación de acelerógrafos de 3 componentes con integración a la red de digitalizadores de 6 componentes.
+•	Estado: Ejecutado
+
+•	Implementación de estación Piñas: Se ensambló, configuró y ejecutó la instalación en campo de un nuevo acelerógrafo de 3 componentes en la estación Piñas, verificando su puesta en marcha y constatando que se encuentra operando y emitiendo datos sísmicos de forma normal.
+•	Habilitación de pasarela Ad-Hoc en CHA2: Se configuró la interfaz inalámbrica del acelerógrafo CHA2 como pasarela pasiva Ad-Hoc para respaldo de la red de coordinómetros de la presa (< 1% CPU, < 15 MB RAM), preservando intacta su adquisición sísmica continua.
+
+4. Configuración, instalación y mantenimiento de los sistemas desarrollados para el monitoreo automatizado de variables estáticas en las presas propiedad de Elecaustro.
+•	Estado: Ejecutado
+
+•	Prospección geoeléctrica en presa Labrado: Se ejecutaron tareas de prospección geoeléctrica en campo en la represa de Labrado orientadas al monitoreo y caracterización de variables en la estructura.
+•	Rediseño arquitectónico distribuido (ADR-001): Se reestructuró RSA-Concentrador-Presas hacia una arquitectura jerárquica por roles (central, periferico, gateway_adhoc) con modelo bastión vía ProxyJump, sustituyendo la placa HAT SPI obsoleta (PIC18F25K22, libbcm2835/wiringPi) por adaptadores industriales USB-RS485 ZK-U485 (CH340G/MAX485) y protocolo Modbus RTU en Python.
+•	Formulación de blueprints de ingeniería: Se diseñaron 5 blueprints técnicos cubriendo red Ad-Hoc/Drive, telemetría MQTT hacia VPS, bus RS-485 Modbus RTU con buffer CSV rotativo, servicio NTP Estrato 1 con GPS/PPS y resiliencia mediante watchdogs.
+•	Desacoplamiento de runtime y soporte multi-rol: Se implementó y validó en laboratorio (SERVER-Pi) la jerarquía tripartita de directorios (*_GIT_ROOT, *_LOCAL_ROOT, *_DATA_DIR), el deserializador LeerArchivoJSON.py y la configuración multi-rol en concentrador.json (ADR-029/ADR-003).
+
+5. Administración de la red de sensores distribuidos en la presa, garantizando la recolección y transmisión precisa de datos en tiempo real.
+•	Estado: Ejecutado
+
+•	Validación Ad-Hoc 802.11 IBSS (ADR-002): Se desplegó el Blueprint 1 en el acelerógrafo CHA2 y concentrador CON01 usando comandos nativos iw (nl80211) en Canal 5 (REDRSAIOT) tras inhabilitar 10-wpa_supplicant, configurando rutas estáticas multihop (rutas_estaticas_der.sh) y ssh_config para los 12 coordinómetros, verificando conectividad directa (8–9 ms) y multihop (13.6–25 ms) hacia DER-N3-Y, DER-N3-X y DER-N2-Y.
+•	Saneamiento y sincronización de campo: Se recuperó ~1 GB de almacenamiento en DER-N3-X (load average de 4.03 a 0.32), se migraron in situ 5,805 fotografías con migrar_nombres_fotos.py para compatibilidad Windows 11 y se validó sincronizar_fotos_coordinometros.py mediante rsync con purga remota atómica condicionada a retorno exitoso.
+•	Despliegue centralizado offline: Se implementó pull_coordinometro.py y update.sh --offline con wheelhouse liviano (74 KB para paho-mqtt==1.6.1) y fallback zipfile para Python 3.5.3 en Raspbian Stretch, validando el despliegue por lote (--lado DER --update) desde CON01.
+
+6. Implementación de una solución de gestión y preservación de datos para el manejo del almacenamiento en las estaciones de monitoreo.
+•	Estado: Ejecutado
+
+•	Empaquetado mensual ZIP con integridad CRC-32: Se desarrolló y validó en laboratorio el módulo empaquetador_fotos.py (ADR-029/ADR-003), consolidando 5,805 fotografías de auscultación en 17 archivos .zip mensuales (2022-01.zip a 2023-05.zip, ~520 MB) con verificación previa CRC-32 (zf.testzip()) antes de depurar el buffer inbox/.
+•	Preservación en nodos con almacenamiento restringido: Se ejecutó el renombrado atómico in-place sobre inodos ext4 en DER-N3-X con cero consumo adicional de MicroSD y se condicionó la purga remota en coordinómetros exclusivamente al código de salida exitoso de rsync.
+•	Respaldo automatizado del catálogo e históricos: Se reinstalaron las unidades systemd rsa-backup-events.service y .timer mediante manage_backup_timer.sh --install en server-ubuntu, se implementó el script idempotente 01-init-buckets.sh para el bucket permanente rsa_events en InfluxDB y se corrigió DATA_DIR=/home/rsa/data en Node-RED garantizando la persistencia histórica.
+
+7. Implementación de un sistema de visualización y monitoreo de métricas operativas basado en protocolos de telemetría ligera.
+•	Estado: Ejecutado
+
+•	Migración integral a RSA-Monitor-Sismico: Se migró en producción (server-ubuntu) el stack TIG/MQTT desde RSA-Intern-TIG-MQTT preservando históricos, verificando rsa-influxdb, rsa-grafana, rsa-telegraf (5 consumidores MQTT hacia 174.138.41.251:1883 y salidas telemetry/rsa_events), rsa-event-analyzer (:8501), rsa-correlator y rsa-nodered (:1880).
+•	Unificación Docker Compose y modularización (ADR-028): Se centralizó Node-RED en services/docker-unified/docker-compose.yml bajo la red rsa_network, se modularizaron services/telegraf/, services/influxdb/ y services/node-red/, y se parametrizaron NODE_RED_CLIENT_ID y NODE_RED_PORT para erradicar desconexiones por Client Stealing en el broker MQTT.
+•	Release v1.1.0 y despliegue multi-servidor: Se formalizó CHANGELOG.md y el tag v1.1.0 en main, restableciendo los 6 microservicios (perfil primary) en server-ubuntu y migrando el servidor espejo remoto parmontserver vía Tailscale (5 microservicios en rol mirror, DATA_DIR=/home/parmont/data).

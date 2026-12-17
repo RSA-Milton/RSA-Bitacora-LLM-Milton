@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #1a202c; margin: 0; padding: 0; }
+  .header-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; border-bottom: 2px solid #0f2b48; padding-bottom: 4px; }
+  .header-table td { vertical-align: middle; padding: 2px 4px; }
+  .inst-title { font-size: 9.5pt; font-weight: 700; color: #0f2b48; text-transform: uppercase; letter-spacing: 0.3px; }
+  .inst-sub { font-size: 8pt; font-weight: 600; color: #2b6cb0; }
+  .badge-anexo { background: #0f2b48; color: #ffffff; font-size: 8.5pt; font-weight: 700; padding: 4px 8px; border-radius: 3px; text-align: center; display: inline-block; }
+  .meta-box { width: 100%; border: 1px solid #cbd5e0; background: #f7fafc; border-radius: 4px; padding: 4px 8px; margin-bottom: 8px; font-size: 7.8pt; }
+  .meta-grid { display: table; width: 100%; }
+  .meta-row { display: table-row; }
+  .meta-cell { display: table-cell; padding: 1.5px 6px; }
+  .meta-label { font-weight: 700; color: #2d3748; }
+  h2.sec-title { background: #0f2b48; color: #ffffff; font-size: 8.6pt; font-weight: 700; text-transform: uppercase; padding: 3px 6px; margin: 6px 0 4px 0; border-radius: 2px; letter-spacing: 0.2px; }
+  p { margin: 0 0 4px 0; text-align: justify; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin: 4px 0 6px 0; }
+  table.data-table th { background: #1a365d; color: #ffffff; padding: 3px 5px; font-weight: 600; border: 1px solid #2a4365; text-align: left; }
+  table.data-table td { border: 1px solid #cbd5e0; padding: 2.5px 5px; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .callout { background: #ebf8ff; border-left: 3px solid #3182ce; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .code-block { background: #2d3748; color: #edf2f7; font-family: "Consolas", "Courier New", monospace; font-size: 7.2pt; padding: 4px 6px; border-radius: 3px; margin: 3px 0; line-height: 1.25; }
+  .page-break { page-break-before: always; }
+  .footer-sign { margin-top: 10px; border-top: 1px solid #a0aec0; padding-top: 6px; }
+  .sign-box { width: 250px; text-align: center; border-top: 1px solid #2d3748; margin: 55px auto 4px auto; padding-top: 4px; font-size: 7.8pt; }
+  ul { margin: 2px 0 4px 14px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .page-num { text-align: right; font-size: 7.2pt; color: #718096; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 2</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<div class="meta-box">
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Profesional:</span> Ing. Milton Rodrigo Muñoz Calle</div>
+      <div class="meta-cell"><span class="meta-label">Contrato:</span> CO-01056-2026</div>
+      <div class="meta-cell"><span class="meta-label">Periodo:</span> 01/11/2026 – 30/11/2026</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Objeto Contractual:</span> Objeto 3 (Acelerógrafos 3 componentes)</div>
+      <div class="meta-cell"><span class="meta-label">Entregable:</span> Estación Piñas y Pasarela CHA2</div>
+      <div class="meta-cell"><span class="meta-label">Código:</span> RSA-EVI-2026-11-ANX02</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-title">1. Objeto Contractual y Alcance Técnico Pericial</h2>
+<p>
+En cumplimiento del Objeto Contractual N.º 3 (<em>"Ensamblado, configuración e instalación de acelerógrafos de 3 componentes con integración a la red de digitalizadores de 6 componentes"</em>), el presente anexo documenta dos hitos técnicos ejecutados en noviembre de 2026: (1) el ensamblaje, configuración integral e instalación en campo de un nuevo acelerógrafo de 3 componentes en la estación <strong>Piñas</strong>, actualmente en operación y transmisión continua de datos sísmicos; y (2) la habilitación controlada de la interfaz inalámbrica del acelerógrafo <strong>CHA2</strong> como pasarela pasiva Ad-Hoc para la red de la presa sin afectar su pipeline sísmico.
+</p>
+
+<h2 class="sec-title">2. Diagnóstico Técnico, Arquitectura y Estado Inicial</h2>
+<p>
+La expansión de la cobertura acelerográfica hacia el cantón Piñas requería desplegar una estación autónoma de 3 componentes con adquisición continua mediante bus SPI hacia el sensor triaxial, sincronización horaria por NTP y transmisión hacia el sistema central de la Red Sísmica del Austro. De manera paralela, en el margen derecho de la presa de Chanlud, se evaluó la arquitectura de <code>RSA-Acelerografo</code> en el nodo <code>CHA2</code> (Raspberry Pi 3B+) para determinar la viabilidad de habilitar su interfaz Wi-Fi (<code>wlan0</code>) como punto de acceso Ad-Hoc sin comprometer la adquisición sísmica de alta frecuencia ni introducir latencias en el microcontrolador dsPIC33.
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Nodo / Estación</th><th>Tipo de Intervención</th><th>Arquitectura / Rol</th><th>Estado Operativo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Estación Piñas</strong></td><td>Ensamblado, configuración e instalación en campo</td><td>Acelerógrafo triaxial de 3 componentes en red RSA</td><td>Operando y emitiendo datos de forma normal</td></tr>
+    <tr><td><strong>Estación CHA2</strong></td><td>Configuración de interfaz Wi-Fi pasiva</td><td>Acelerógrafo sísmico + rol <code>gateway_adhoc</code></td><td>Adquisición sísmica intacta; impacto marginal</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Principio de Aislamiento en CHA2:</strong> Conforme al diseño arquitectónico acordado, <code>CHA2</code> opera únicamente como pasarela pasiva Ad-Hoc sin ejecutar bus RS-485 ni procesamiento de variables estáticas, garantizando un consumo adicional inferior al 1 % de CPU y 15 MB de RAM.
+</div>
+
+<div class="page-num">Página 1 de 2 — Anexo 2 | CO-01056-2026</div>
+
+<!-- PÁGINA 2 -->
+<div class="page-break"></div>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 2</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">3. Desarrollo Técnico, Implementación y Métricas de Validación</h2>
+<p>
+Para la estación <strong>Piñas</strong> se ejecutó el ensamblaje físico del hardware acelerográfico, la configuración del sistema operativo y de los servicios de adquisición continua, conversión a MiniSEED, respaldo en la nube y telemetría MQTT, culminando con su instalación en sitio y verificación de flujo de datos en tiempo real hacia la red institucional.
+</p>
+<p>
+En la estación <strong>CHA2</strong>, se diagnosticó la retención de la interfaz <code>wlan0</code> en modo cliente (<code>managed</code>) provocada por el hook <code>/lib/dhcpcd/dhcpcd-hooks/10-wpa_supplicant</code> de Raspberry Pi OS, procediendo a su inhabilitación controlada y conmutación a modo <code>IBSS</code> mediante comandos nativos <code>iw</code> (nl80211) en Canal 5 (2432 MHz, ESSID <code>REDRSAIOT</code>, IP <code>192.168.10.5/24</code>), manteniendo intactos los servicios de adquisición sísmica.
+</p>
+
+<div class="code-block">
+# Habilitación de interfaz Ad-Hoc pasiva en acelerógrafo CHA2 sin alterar el servicio sísmico<br>
+sudo mv /lib/dhcpcd/dhcpcd-hooks/10-wpa_supplicant /lib/dhcpcd/dhcpcd-hooks/10-wpa_supplicant.bak<br>
+sudo iw dev wlan0 set type ibss &amp;&amp; sudo ip link set wlan0 up<br>
+sudo iw dev wlan0 ibss join REDRSAIOT 2432 &amp;&amp; sudo ip addr add 192.168.10.5/24 dev wlan0
+</div>
+
+<h2 class="sec-title">4. Especificaciones Técnicas y Criterios de Conformidad</h2>
+<ul>
+  <li><strong>Operatividad en Sitio (Piñas):</strong> Estación ensamblada, configurada, instalada en campo y verificada con emisión continua y normal de datos sísmicos.</li>
+  <li><strong>No Interferencia Sísmica (CHA2):</strong> Consumo de recursos de la pasarela Ad-Hoc acotado a &lt; 1 % de CPU y &lt; 15 MB de memoria RAM, sin pérdida de tramas ni reinicios del daemon de adquisición.</li>
+  <li><strong>Integración de Red:</strong> Estabilidad operativa continua de la flota acelerográfica bajo el ecosistema de telemetría de la Red Sísmica del Austro.</li>
+</ul>
+
+<h2 class="sec-title">5. Certificación Pericial de Responsabilidad Técnica</h2>
+<p>
+Se certifica la veracidad y rigor técnico de los registros de ingeniería, despliegues en campo y criterios de aceptación documentados en este anexo técnico en el marco del cumplimiento del Objeto 3 del contrato CO-01056-2026.
+</p>
+
+<div class="footer-sign">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="width: 65%; font-size: 7.5pt; vertical-align: bottom;">
+        <strong>Certificación Técnica:</strong> Documento probatorio emitido bajo la normativa institucional de la Universidad de Cuenca para auditoría de Control Interno y descargo financiero de actividades.
+      </td>
+      <td style="width: 35%; text-align: center;">
+        <div class="sign-box">
+          <strong>Ing. Milton Rodrigo Muñoz Calle</strong><br>
+          Especialista Técnico RSA — Contrato CO-01056-2026<br>
+          Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA) | Universidad de Cuenca
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="page-num">Página 2 de 2 — Anexo 2 | CO-01056-2026</div>
+</div>
+
+</body>
+</html>

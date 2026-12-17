@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 8.2pt; line-height: 1.32; color: #1a202c; margin: 0; padding: 0; }
+  .header-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; border-bottom: 2px solid #0f2b48; padding-bottom: 4px; }
+  .header-table td { vertical-align: middle; padding: 2px 4px; }
+  .inst-title { font-size: 9.5pt; font-weight: 700; color: #0f2b48; text-transform: uppercase; letter-spacing: 0.3px; }
+  .inst-sub { font-size: 8pt; font-weight: 600; color: #2b6cb0; }
+  .badge-anexo { background: #0f2b48; color: #ffffff; font-size: 8.5pt; font-weight: 700; padding: 4px 8px; border-radius: 3px; text-align: center; display: inline-block; }
+  .meta-box { width: 100%; border: 1px solid #cbd5e0; background: #f7fafc; border-radius: 4px; padding: 4px 8px; margin-bottom: 8px; font-size: 7.8pt; }
+  .meta-grid { display: table; width: 100%; }
+  .meta-row { display: table-row; }
+  .meta-cell { display: table-cell; padding: 1.5px 6px; }
+  .meta-label { font-weight: 700; color: #2d3748; }
+  h2.sec-title { background: #0f2b48; color: #ffffff; font-size: 8.6pt; font-weight: 700; text-transform: uppercase; padding: 3px 6px; margin: 6px 0 4px 0; border-radius: 2px; letter-spacing: 0.2px; }
+  h3.sub-title { font-size: 8.2pt; font-weight: 700; color: #1a365d; border-bottom: 1.5px solid #2b6cb0; padding-bottom: 1px; margin: 5px 0 3px 0; }
+  p { margin: 0 0 4px 0; text-align: justify; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 7.6pt; margin: 4px 0 6px 0; }
+  table.data-table th { background: #1a365d; color: #ffffff; padding: 3px 5px; font-weight: 600; border: 1px solid #2a4365; text-align: left; }
+  table.data-table td { border: 1px solid #cbd5e0; padding: 2.5px 5px; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  .callout { background: #ebf8ff; border-left: 3px solid #3182ce; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .callout-alert { background: #fff5f5; border-left: 3px solid #e53e3e; padding: 4px 7px; margin: 4px 0; font-size: 7.7pt; border-radius: 0 3px 3px 0; }
+  .code-block { background: #2d3748; color: #edf2f7; font-family: "Consolas", "Courier New", monospace; font-size: 7.2pt; padding: 4px 6px; border-radius: 3px; margin: 3px 0; line-height: 1.25; }
+  .page-break { page-break-before: always; }
+  .footer-sign { margin-top: 10px; border-top: 1px solid #a0aec0; padding-top: 6px; }
+  .sign-box { width: 250px; text-align: center; border-top: 1px solid #2d3748; margin: 55px auto 4px auto; padding-top: 4px; font-size: 7.8pt; }
+  ul { margin: 2px 0 4px 14px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .page-num { text-align: right; font-size: 7.2pt; color: #718096; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- PÁGINA 1 -->
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 1</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<div class="meta-box">
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Profesional:</span> Ing. Milton Rodrigo Muñoz Calle</div>
+      <div class="meta-cell"><span class="meta-label">Contrato:</span> CO-01056-2026</div>
+      <div class="meta-cell"><span class="meta-label">Periodo:</span> 01/11/2026 – 30/11/2026</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-cell"><span class="meta-label">Objeto Contractual:</span> Objeto 1 (Estaciones digitales 6 componentes)</div>
+      <div class="meta-cell"><span class="meta-label">Entregable:</span> Digitalizador ADC 24 bits (4 Capas)</div>
+      <div class="meta-cell"><span class="meta-label">Código:</span> RSA-EVI-2026-11-ANX01</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec-title">1. Objeto Contractual y Alcance Técnico Pericial</h2>
+<p>
+En cumplimiento del Objeto Contractual N.º 1 (<em>"Ensamblado, configuración e instalación de estaciones digitales con 6 componentes para la actualización y ampliación de la red de monitoreo sísmico, integrando arquitecturas IoT para la transmisión distribuida de datos"</em>), el presente anexo documenta la modernización integral de ingeniería electrónica del módulo <strong>Digitalizador (ADC 24 bits)</strong> en el repositorio institucional <code>RSA-Tarjetas</code> (<code>Digitalizador.kicad_pro</code>). El diseño consolida la adquisición sísmica de 3 canales externos mediante el convertidor <code>ADS131M04IPWR</code> y acondicionamiento analógico diferencial, integrada con sensórica inercial/ambiental (<code>ADXL355</code> / <code>BME280</code>), procesamiento y telemetría IoT en <code>ESP32-WROOM-32U</code> e interfaz de 40 pines hacia Raspberry Pi.
+</p>
+
+<h2 class="sec-title">2. Diagnóstico Técnico, Arquitectura y Estado Inicial</h2>
+<p>
+El diseño heredado importado desde Altium Designer presentaba componentes pasivos y conectores <em>Through-Hole</em> (THT) obsoletos, incompatibilidades de montaje superficial (SMD), inconsistencias estructurales en el archivo S-Expression de KiCad, 96 uniones (<em>junctions</em>) invisibles, 13 huellas erróneas (0201 <em>dummy</em>) y un defecto crítico de mapeo eléctrico en los amplificadores de instrumentación <code>U7, U8, U9</code> (símbolo <code>INA114</code> de 8 pines vinculado a huella <code>SOL-16</code>), cuya conexión directa habría invertido la polaridad de alimentación (+12 V en el terminal V−).
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Bloque Funcional</th><th>Componente Principal</th><th>Función en Estación de 6 Componentes</th><th>Actualización Aplicada</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Conversión A/D</td><td><code>ADS131M04IPWR</code> (TSSOP-20)</td><td>Digitalización sísmica diferencial de 24 bits</td><td>Filtros anti-kickback 1 nF C0G/NP0 en entradas AIN</td></tr>
+    <tr><td>Acondicionamiento</td><td><code>INA128UA</code> + <code>OPA4197IDR</code></td><td>Amplificación instrumental y filtro Sallen-Key</td><td>Migración a SOIC-8 con pinout verificado pin a pin</td></tr>
+    <tr><td>Telemetría IoT</td><td><code>ESP32-WROOM-32U</code></td><td>Procesamiento auxiliar, enlace Wi-Fi y control</td><td>Integración en bus SPI/UART con host Raspberry Pi</td></tr>
+    <tr><td>Sensórica Interna</td><td><code>ADXL355</code> + <code>BME280</code></td><td>Acelerometría triaxial y telemetría ambiental</td><td>Normalización de huella LGA-8 y bus SPI dedicado</td></tr>
+    <tr><td>Regulación DC/DC</td><td><code>LT8330ES6#TRPBF</code> / <code>MP2338GTL-Z</code></td><td>Rieles analógicos (±12 V) y digitales (+3,3 V / +5 V)</td><td>Sustitución THT por reguladores SMD verificados</td></tr>
+  </tbody>
+</table>
+
+<div class="callout-alert">
+  <strong>Hallazgo Crítico Resuelto (U7, U8, U9):</strong> La migración autorizada hacia el encapsulado estándar <strong>SOIC-8 (<code>INA128UA</code>)</strong> eliminó el riesgo de destrucción de los amplificadores por inversión de polaridad, verificando pin a pin los terminales RG (1/8), VIN− (2), VIN+ (3), −12V_INA (4), VCM_1V65 (5), VO (6) y +12V_INA (7).
+</div>
+
+<div class="page-num">Página 1 de 3 — Anexo 1 | CO-01056-2026</div>
+
+<!-- PÁGINA 2 -->
+<div class="page-break"></div>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 1</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">3. Desarrollo Técnico, Implementación y Métricas de Validación</h2>
+<p>
+La modernización del diseño en <strong>KiCad 10.0.0</strong> abarcó la migración física a un stackup industrial de 4 capas (<code>JLC04161H-7628</code>, FR-4 1,6 mm, 85,70 × 106,25 mm) con planos internos dedicados <code>In1.Cu</code> (<code>GND</code> / <code>AGND</code>) e <code>In2.Cu</code> (Potencia), la sustitución de conectores y componentes discretos a SMD (portapilas <code>BT1</code> CR1220-2ZX, referencia <code>U6</code> SOT-23, conectores Molex Micro-Fit 3.0 y PicoBlade 1,25 mm) y el saneamiento eléctrico integral hasta alcanzar <strong>0 errores ERC</strong>.
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Intervención de Ingeniería</th><th>Métrica Inicial</th><th>Resultado Verificado</th><th>Impacto Técnico</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Reparación S-Expression PCB (línea 5086)</td><td>55 pads / huellas truncadas</td><td>239/239 huellas y 777 pads</td><td>Carga limpia en <code>kicad-cli</code> sin residuos THT</td></tr>
+    <tr><td>Cortocircuitos y clearances iniciales</td><td>11 cortos / 34 clearances</td><td>0 cortos / 0 clearances</td><td>Integridad física entre <code>J1</code>/<code>J2</code>, <code>S1</code>/<code>S2</code> y <code>U1</code></td></tr>
+    <tr><td>Saneamiento EDA de esquemáticos</td><td>96 junctions / 13 dummy 0201</td><td>94/94 junctions (1,016 mm)</td><td>Eliminación de nodos flotantes y símbolos erróneos</td></tr>
+    <tr><td>Cortocircuito analógico C1 y <code>PWR_FLAG</code></td><td>Corto entre salidas / ERC &gt; 0</td><td>0 errores ERC (9 <code>PWR_FLAG</code>)</td><td>Aislamiento de rieles filtrados <code>Y4_1</code>, <code>U3_1</code>, <code>U7..U9</code></td></tr>
+    <tr><td>Protección Anti-Kickback ADC</td><td>Entradas sin filtrado RC</td><td>3 × 1 nF C0G/NP0 (<code>C4_14..16</code>)</td><td>Estabilidad de muestreo en <code>AIN0P/N</code>..<code>AIN2P/N</code></td></tr>
+  </tbody>
+</table>
+
+<div class="code-block">
+# Verificación automatizada de reglas eléctricas (ERC) en KiCad 10.0.0<br>
+$ kicad-cli sch erc --exit-code-violations Digitalizador.kicad_sch<br>
+Status: 0 errors (28 non-blocking warnings) | Netclasses: Power_Main (0.80 mm), Power_Logic (0.50 mm), ANALOG_IN (0.30 mm)
+</div>
+
+<h2 class="sec-title">4. Especificaciones Técnicas y Criterios Cuantitativos de Conformidad</h2>
+<p>
+Para asegurar la transición hacia manufactura industrial y pruebas de laboratorio, se establecieron criterios cuantitativos estrictos de diseño eléctrico y reglas de trazado (<code>Digitalizador.kicad_dru</code>):
+</p>
+<ul>
+  <li><strong>Reglas de Diseño PCB:</strong> Stackup 4 capas FR-4 de 1,6 mm, <em>clearance</em> mínimo de 0,127 mm y separación estricta de dominios de retorno digital (<code>GND</code>) y analógico (<code>AGND</code>) mediante planos internos dedicados.</li>
+  <li><strong>Clases de Red (Netclasses):</strong> Anchos diferenciados de pista para <code>Power_Main</code> (0,80 mm), <code>Power_Logic</code> (0,50 mm) y señales diferenciales <code>ANALOG_IN</code> (0,30 mm).</li>
+  <li><strong>Validación ERC (Bandera B0/B1):</strong> Cero errores eléctricos en el esquemático unificado, con 100 % de semiconductores validados pin a pin contra hojas de datos del fabricante.</li>
+</ul>
+
+<div class="callout">
+  <strong>Continuidad Técnica:</strong> Con el diseño esquemático saneado a 0 errores ERC y el stackup de 4 capas consolidado, el proyecto queda habilitado para la siguiente fase de ruteo integral, depuración EMC/SPI y validación de manufactura SMT.
+</div>
+
+<div class="page-num">Página 2 de 3 — Anexo 1 | CO-01056-2026</div>
+
+<!-- PÁGINA 3 -->
+<div class="page-break"></div>
+
+<table class="header-table">
+  <tr>
+    <td style="width: 75%;">
+      <div class="inst-title">Universidad de Cuenca</div>
+      <div class="inst-sub">Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA)</div>
+    </td>
+    <td style="width: 25%; text-align: right;">
+      <div class="badge-anexo">ANEXO TÉCNICO 1</div>
+      <div style="font-size: 7pt; color: #4a5568; margin-top: 2px;">Expediente FOR-10</div>
+    </td>
+  </tr>
+</table>
+
+<h2 class="sec-title">5. Resultados Verificados y Protocolo Operativo</h2>
+<p>
+Al cierre del periodo reportado, el módulo Digitalizador ADC de 24 bits cuenta con arquitectura de 4 capas consolidada, conversión SMD completa, pinouts de instrumentación corregidos y validación eléctrica ERC sin errores. La siguiente tabla resume el estado técnico verificado de cada subsistema:
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Subsistema / Criterio</th><th>Estado Verificado</th><th>Parámetro de Control</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Stackup PCB y Contorno</td><td><strong>CONFORME</strong></td><td>4 capas (<code>JLC04161H-7628</code>), FR-4 1,6 mm, 85,70 × 106,25 mm</td></tr>
+    <tr><td>Amplificación Instrumental</td><td><strong>CONFORME</strong></td><td>3 canales <code>INA128UA</code> (SOIC-8) + filtros <code>OPA4197IDR</code></td></tr>
+    <tr><td>Etapa ADC 24 bits</td><td><strong>CONFORME</strong></td><td><code>ADS131M04IPWR</code> con condensadores 1 nF C0G/NP0 anti-kickback</td></tr>
+    <tr><td>Reglas Eléctricas (ERC)</td><td><strong>CONFORME</strong></td><td>0 errores ERC en <code>kicad-cli sch erc</code></td></tr>
+    <tr><td>Integración IoT / Host</td><td><strong>CONFORME</strong></td><td><code>ESP32-WROOM-32U</code> + interfaz Raspberry Pi 40 pines + <code>ADXL355</code>/<code>BME280</code></td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec-title">6. Certificación Pericial de Responsabilidad Técnica</h2>
+<p>
+Se certifica la veracidad y rigor técnico de los registros de ingeniería, métricas cuantitativas, parámetros de diseño electrónico y criterios de aceptación documentados en este anexo técnico en el marco del cumplimiento del Objeto 1 del contrato CO-01056-2026.
+</p>
+
+<div class="footer-sign">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="width: 65%; font-size: 7.5pt; vertical-align: bottom;">
+        <strong>Certificación Técnica:</strong> Documento probatorio emitido bajo la normativa institucional de la Universidad de Cuenca para auditoría de Control Interno y descargo financiero de actividades.
+      </td>
+      <td style="width: 35%; text-align: center;">
+        <div class="sign-box">
+          <strong>Ing. Milton Rodrigo Muñoz Calle</strong><br>
+          Especialista Técnico RSA — Contrato CO-01056-2026<br>
+          Departamento de Ingeniería Civil | Red Sísmica del Austro (RSA) | Universidad de Cuenca
+        </div>
+      </td>
+    </tr>
+  </table>
+  <div class="page-num">Página 3 de 3 — Anexo 1 | CO-01056-2026</div>
+</div>
+
+</body>
+</html>
